@@ -1,0 +1,21 @@
+# Security Checklist
+
+- [ ] JWT validated (signature, issuer, audience, lifetime)
+- [ ] Tenant id from client treated as selection only
+- [ ] Active tenant + active membership checked per request
+- [ ] Trusted `ITenantContext` set before data access
+- [ ] EF global filters on tenant-owned entities
+- [ ] DbContext not pooled without tenant reset
+- [ ] Create assigns `TenantId` server-side
+- [ ] Related entities validated for same tenant
+- [ ] Composite FKs / DB constraints prevent cross-tenant relationships
+- [ ] Updates load in tenant scope; `TenantId` immutable
+- [ ] Deletes / bulk ops scoped by trusted tenant
+- [ ] `ExecuteUpdate`/`ExecuteDelete`/raw SQL have explicit predicates
+- [ ] `IgnoreQueryFilters` gated to privileged, audited paths
+- [ ] Background jobs set explicit tenant context
+- [ ] Platform admin is explicit policy — no hidden bypass
+- [ ] Vulnerable demo disabled in Production / refuse startup if enabled
+- [ ] Secrets via env/user-secrets — not committed
+- [ ] Logs omit JWTs, passwords, connection strings, raw PII dumps
+- [ ] Integration tests on real SQL Server (not InMemory) for isolation proofs

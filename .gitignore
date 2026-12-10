@@ -1,0 +1,43 @@
+## .NET
+bin/
+obj/
+out/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+project.lock.json
+artifacts/
+TestResults/
+*.trx
+*.coverage
+*.coveragexml
+
+## Secrets / local settings
+.env
+.env.local
+*.pfx
+*.key
+appsettings.*.local.json
+secrets.json
+**/Properties/launchSettings.json.user
+
+## IDE
+.vs/
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.swp
+
+## OS
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+## Docker / local data
+*.log
+mssql_data/
+
+## NuGet
+packages/
+*.nupkg

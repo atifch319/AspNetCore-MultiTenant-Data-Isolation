@@ -1,0 +1,14 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/MultiTenant.Api/MultiTenant.Api.csproj" />
+    <Project Path="src/MultiTenant.Application/MultiTenant.Application.csproj" />
+    <Project Path="src/MultiTenant.Demo/MultiTenant.Demo.csproj" />
+    <Project Path="src/MultiTenant.Domain/MultiTenant.Domain.csproj" />
+    <Project Path="src/MultiTenant.Infrastructure/MultiTenant.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/MultiTenant.IntegrationTests/MultiTenant.IntegrationTests.csproj" />
+    <Project Path="tests/MultiTenant.SecurityTests/MultiTenant.SecurityTests.csproj" />
+    <Project Path="tests/MultiTenant.UnitTests/MultiTenant.UnitTests.csproj" />
+  </Folder>
+</Solution>

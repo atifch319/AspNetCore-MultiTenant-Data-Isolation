@@ -1,0 +1,45 @@
+services:
+  sqlserver:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: multitenant-sql
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_SA_PASSWORD: "Your_strong_Password123"
+    ports:
+      - "1433:1433"
+    volumes:
+      - mssql_data:/var/opt/mssql
+    healthcheck:
+      test: /opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -P "Your_strong_Password123" -C -Q "SELECT 1" || exit 1
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: multitenant-api
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ASPNETCORE_URLS: http://+:8080
+      ConnectionStrings__MultiTenantSecurityDemo: "Server=sqlserver,1433;Database=MultiTenantSecurityDemo;User Id=sa;Password=Your_strong_Password123;TrustServerCertificate=True;Encrypt=False"
+      Jwt__Issuer: MultiTenantSecurityDemo
+      Jwt__Audience: MultiTenantSecurityDemo.Api
+      Jwt__SigningKey: DEV_ONLY_REPLACE_WITH_USER_SECRETS_OR_ENV_VAR_32CHARS_MIN
+      VulnerableDemo__Enabled: "true"
+    ports:
+      - "8080:8080"
+    depends_on:
+      sqlserver:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8080/health"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 40s
+
+volumes:
+  mssql_data:
